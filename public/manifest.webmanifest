@@ -1,0 +1,18 @@
+{
+  "name": "نبض كاش",
+  "short_name": "نبض كاش",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b3c78",
+  "icons": [
+    {
+      "src": "/icons/nabd-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
