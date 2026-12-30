@@ -1,0 +1,23 @@
+name: Install packaged release
+on:
+  push:
+    branches: [main]
+    paths: [release-package.zip.b64]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack release source
+        run: |
+          test -f release-package.zip.b64
+          base64 --decode release-package.zip.b64 > /tmp/release-package.zip
+          unzip -o /tmp/release-package.zip -d .
+          rm release-package.zip.b64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Install NABD CASH release source"
+          git push
