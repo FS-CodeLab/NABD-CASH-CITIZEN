@@ -41,6 +41,8 @@ async function loadData() {
   userRoles=(roleRows||[]).map(x=>x.role);
   const {data:merchantRow}=await supabase.from('merchants').select('id,display_name,legal_name,status,category').eq('owner_user_id',session.user.id).maybeSingle();
   merchant=merchantRow||null;
+  const {data:services,error:servicesError}=await supabase.from('service_catalog').select('id,title_ar,title_en,description_ar,category,requires_kyc,requires_account_number,min_amount,max_amount,currency,fee_mode,fee_value').eq('enabled',true).order('title_ar');
+  serviceCatalog=servicesError?[]:(services||[]);
   const {data:w,error:we}=await supabase.from('wallets').select('*').eq('user_id',session.user.id).maybeSingle();
   wallet=we?null:w;
   if(wallet){
